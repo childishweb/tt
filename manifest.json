@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Tab Trade",
+  "version": "1.0.0",
+  "description": "Trade 2 tabs for 1 new tab - a productivity extension to limit tab sprawl",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": [
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_icon": "icons/icon-48.png",
+    "default_title": "Tab Trade",
+    "default_popup": "popup.html"
+  }
+}
