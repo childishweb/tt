@@ -1,35 +1,22 @@
-// Popup script for Tab Trade
-
 async function updateStats() {
   try {
     const response = await browser.runtime.sendMessage({ action: "getStats" });
 
-    document.getElementById("tabCount").textContent = response.tabCount;
-    document.getElementById("credits").textContent = response.credits;
+    const bar = response.credits >= response.creditsRequired ? "[##]" :
+                response.credits > 0 ? "[# ]" : "[  ]";
 
-    // Update credit bar
-    const percentage = Math.min((response.credits / response.creditsRequired) * 100, 100);
-    const creditBar = document.getElementById("creditBar");
-    const creditText = document.getElementById("creditText");
+    const output = `tab-trade
+---------
+tabs:    ${response.tabCount}
+credits: ${response.credits}/${response.creditsRequired} ${bar}
 
-    creditBar.style.width = percentage + "%";
-    creditText.textContent = `${response.credits}/${response.creditsRequired}`;
+rule: close 2, open 1`;
 
-    // Change color based on credits
-    if (response.credits >= response.creditsRequired) {
-      creditBar.style.background = "linear-gradient(90deg, #48c774, #3ec46d)";
-    } else if (response.credits > 0) {
-      creditBar.style.background = "linear-gradient(90deg, #ffdd57, #ffc83d)";
-    } else {
-      creditBar.style.background = "linear-gradient(90deg, #f14668, #e03856)";
-    }
+    document.getElementById("output").textContent = output;
   } catch (error) {
-    console.error("Error getting stats:", error);
+    document.getElementById("output").textContent = "error: " + error.message;
   }
 }
 
-// Update stats when popup opens
 updateStats();
-
-// Update stats every second while popup is open
 setInterval(updateStats, 1000);
